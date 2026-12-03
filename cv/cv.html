@@ -30,6 +30,8 @@
     font-family: var(--font-body);
     font-size: 9.2pt;
     line-height: 1.38;
+    /* Pas de ligatures « fi/ffi » : texte du PDF extractible tel quel (ATS) */
+    font-variant-ligatures: none;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -72,7 +74,7 @@
     display: grid;
     grid-template-columns: 1fr 44mm;
     gap: 9mm;
-    padding: 11mm 14mm 7mm;
+    padding: 11mm 14mm 6mm;
   }
 
   .status {
@@ -189,7 +191,9 @@
     display: grid;
     grid-template-columns: 1fr 62mm;
     gap: 9mm;
-    padding: 6.5mm 14mm 0;
+    align-content: start;
+    row-gap: 4mm;
+    padding: 5.5mm 14mm 0;
   }
 
   .col {
@@ -324,16 +328,28 @@
     color: var(--ink);
   }
 
-  /* Avant le dev */
+  /* Avant le dev : pleine largeur sous les deux colonnes */
+  .before-wide {
+    grid-column: 1 / -1;
+  }
+
+  .before {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: 9mm;
+  }
+
   .before li {
     display: grid;
-    grid-template-columns: 22mm 1fr;
+    grid-template-columns: 20mm 1fr;
     gap: 3mm;
     padding: 1mm 0;
     border-bottom: 1px solid #dcdcdc;
   }
 
-  .before li:last-child {
+  .before li:nth-child(2n) {
     border-bottom: 0;
   }
 
@@ -393,7 +409,7 @@
 
   /* ---------- Pied ---------- */
   .foot {
-    margin-top: 5mm;
+    margin-top: 4mm;
     background: var(--accent);
     padding: 3.6mm 14mm;
     display: flex;
@@ -469,13 +485,14 @@
         <div class="item">
           <div class="item-head">
             <h3>Analyste / Développeur Full Stack</h3>
-            <span class="mono period">Sept. 2023 — Sept. 2026</span>
+            <span class="mono period">Oct. 2023 — Sept. 2026</span>
           </div>
-          <p class="mono place">Wisebuilding · Alternance · 3 ans</p>
+          <p class="mono place">Wisebuilding · SaaS multi-tenant · Alternance · 3 ans</p>
           <ul class="bullets">
-            <li>Maintenance et évolutions de l'application historique.</li>
-            <li>Participation au développement de la nouvelle stack.</li>
-            <li>Évolution de <strong>Smartnance</strong>, une GMAO (Symfony / PHP).</li>
+            <li><strong>Migration legacy → NestJS</strong>&nbsp;: domaine central migré en microservice TypeScript sur AWS Lambda, PostgreSQL multi-tenant (RLS).</li>
+            <li><strong>Intégrations API GMAO</strong>&nbsp;: nouveaux connecteurs en production, synchronisation bidirectionnelle des statuts d'incidents.</li>
+            <li><strong>Smartnance</strong> (Symfony / PHP)&nbsp;: tests automatisés Pest sous Docker, refactoring des contrôleurs en services, fiabilisation métier.</li>
+            <li><strong>De bout en bout</strong>&nbsp;: pipeline de traductions serverless sur S3&nbsp;; import de visiteurs (API, Lambda/CDK, Vue / TypeScript, tests e2e).</li>
           </ul>
         </div>
       </section>
@@ -490,8 +507,8 @@
           </article>
           <article class="project">
             <div class="project-head"><h3>The Ridge</h3><span class="mono kind">Bot Discord</span></div>
-            <p>Bot Discord modulaire, déployé en continu sur VPS.</p>
-            <p class="mono tags">TypeScript · discord.js · MongoDB · Express · Docker</p>
+            <p>Bot Discord modulaire, CI GitHub Actions (build, tests), déployé en continu sur VPS.</p>
+            <p class="mono tags">TypeScript · discord.js · MongoDB · Docker · CI/CD</p>
           </article>
           <article class="project">
             <div class="project-head"><h3>7Trip</h3><span class="mono kind">Appli mobile · bientôt</span></div>
@@ -506,20 +523,11 @@
         </div>
       </section>
 
-      <section>
-        <h2 class="display section-title"><span class="num">03</span>Avant le dev</h2>
-        <ul class="before">
-          <li><span class="mono">2020 — 2021</span><span class="what"><strong>Service civique</strong> <span>· maintenance informatique · ASP, Nouvelle-Calédonie</span></span></li>
-          <li><span class="mono">2020</span><span class="what"><strong>Hôte de caisse</strong> <span>· Carrefour Market</span></span></li>
-          <li><span class="mono">2018 — 2019</span><span class="what"><strong>Préparateur de commandes</strong> <span>· NED95</span></span></li>
-          <li><span class="mono">2015 — 2018</span><span class="what"><strong>Monteur-câbleur</strong> <span>· Corvo Technology</span></span></li>
-        </ul>
-      </section>
     </div>
 
     <aside class="col">
       <section class="formation">
-        <h2 class="display section-title"><span class="num">04</span>Formation</h2>
+        <h2 class="display section-title"><span class="num">03</span>Formation</h2>
         <div class="item">
           <div class="item-head">
             <span class="mono period">2024 — 2026</span>
@@ -559,7 +567,7 @@
 
 
       <section>
-        <h2 class="display section-title"><span class="num">05</span>Infos</h2>
+        <h2 class="display section-title"><span class="num">04</span>Infos</h2>
         <ul class="kv">
           <li><span class="mono k">Anglais</span><span class="v">B2</span></li>
           <li><span class="mono k">Permis</span><span class="v">B</span></li>
@@ -568,6 +576,16 @@
         </ul>
       </section>
     </aside>
+
+    <section class="before-wide">
+      <h2 class="display section-title"><span class="num">05</span>Avant le dev</h2>
+      <ul class="before">
+        <li><span class="mono">2020 — 2021</span><span class="what"><strong>Service civique</strong> <span>· maintenance informatique · ASP, Nouvelle-Calédonie</span></span></li>
+        <li><span class="mono">2020</span><span class="what"><strong>Hôte de caisse</strong> <span>· Carrefour Market</span></span></li>
+        <li><span class="mono">2018 — 2019</span><span class="what"><strong>Préparateur de commandes</strong> <span>· NED95</span></span></li>
+        <li><span class="mono">2015 — 2018</span><span class="what"><strong>Monteur-câbleur</strong> <span>· Corvo Technology</span></span></li>
+      </ul>
+    </section>
   </div>
 
   <footer class="foot">
