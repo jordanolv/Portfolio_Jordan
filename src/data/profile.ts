@@ -42,7 +42,7 @@ export const parcours: Step[] = [
     period: "2023 — 2026",
     title: "Analyste / Développeur Full Stack",
     place: "Wisebuilding · alternance",
-    text: "Maintenance de l'application historique, participation à la nouvelle stack et évolution de Smartnance, une GMAO.",
+    text: "Migration du legacy vers des microservices NestJS sur AWS Lambda, intégrations API avec des GMAO, tests et refactoring de Smartnance (Symfony), interface Vue / TypeScript.",
     degree: {
       title: "Expert en développement logiciel",
       place: "Ynov Campus Lyon · Bachelor 3 puis Mastère · Bac+5, RNCP niveau 7",
