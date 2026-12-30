@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from "vue-router";
 import { profile } from "@/data/profile";
 </script>
 
@@ -14,6 +15,7 @@ import { profile } from "@/data/profile";
     <footer class="footer mono">
       <span>© {{ new Date().getFullYear() }} {{ profile.firstName }} {{ profile.lastName }}</span>
       <span>{{ profile.domain }}</span>
+      <RouterLink to="/mentions-legales" class="footer-link">Mentions légales</RouterLink>
     </footer>
   </section>
 </template>
@@ -53,5 +55,14 @@ import { profile } from "@/data/profile";
   margin-top: 64px;
   padding-top: 24px;
   border-top: 2px solid var(--ink);
+}
+
+.footer-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  background: var(--accent);
 }
 </style>

@@ -20,6 +20,11 @@ const router = createRouter({
       component: () => import("../views/ProjectView.vue"),
     },
     {
+      path: "/mentions-legales",
+      name: "legal",
+      component: () => import("../views/LegalView.vue"),
+    },
+    {
       path: "/:pathMatch(.*)*",
       redirect: "/",
     },

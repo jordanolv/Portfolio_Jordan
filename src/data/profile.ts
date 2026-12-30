@@ -69,3 +69,34 @@ export const parcours: Step[] = [
     text: "Premiers pas sur le Site du Zéro / OpenClassrooms, puis apprentissage par projets.",
   },
 ];
+
+export interface LegalSection {
+  title: string;
+  lines: string[];
+  link?: { label: string; href: string };
+}
+
+/**
+ * Mentions légales : uniquement des informations vérifiées (identité du site,
+ * contact, hébergement constaté dans la CI GitHub Pages). Ne rien ajouter sans
+ * validation de Jordan (statut, adresse, SIRET éventuel…).
+ */
+export const legal: LegalSection[] = [
+  {
+    title: "Éditeur du site",
+    lines: [`${profile.firstName} ${profile.lastName}`, "Site personnel (portfolio)"],
+    link: { label: profile.email, href: `mailto:${profile.email}` },
+  },
+  {
+    title: "Directeur de la publication",
+    lines: [`${profile.firstName} ${profile.lastName}`],
+  },
+  {
+    title: "Hébergement",
+    lines: [
+      "GitHub Pages, service de GitHub, Inc.",
+      "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis",
+    ],
+    link: { label: "github.com", href: "https://github.com" },
+  },
+];
