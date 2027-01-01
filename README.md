@@ -38,3 +38,16 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Partager un filtre techno des projets
+
+La page `/projects` synchronise le filtre par technologie avec le paramètre d'URL `tech` : sélectionnez une puce pour mettre l'URL à jour et la partager directement (ou « Tous » pour retirer le paramètre).
+
+Exemple d'URL vérifié :
+
+```text
+https://jordanolv.dev/projects?tech=TypeScript
+```
+
+- Valeurs acceptées : technologies présentes dans les champs `stack` de `src/data/projects.ts` (correspondance insensible à la casse ; par ex. `TypeScript` affiche *The Ridge* et *dylanolivier.fr*).
+- Une valeur inconnue laisse les puces inactives et affiche un état vide sans résultat.
